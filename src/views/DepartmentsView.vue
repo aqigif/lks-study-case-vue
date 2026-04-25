@@ -5,7 +5,6 @@ export default {
   name: 'DepartmentsView',
   data() {
     return {
-      store: null,
       editingId: null,
       message: '',
       messageType: 'success',
@@ -16,8 +15,13 @@ export default {
       },
     }
   },
-  created() {
-    this.store = useClinicStore()
+  computed: {
+    store() {
+      return useClinicStore()
+    },
+    departmentsList() {
+      return this.store.departments?.value ?? this.store.departments ?? []
+    },
   },
   methods: {
     resetForm() {
@@ -109,7 +113,7 @@ export default {
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="item in store.departments.value" :key="item.id">
+                <tr v-for="item in departmentsList" :key="item.id">
                   <td>{{ item.departmentID }}</td>
                   <td>{{ item.name }}</td>
                   <td>{{ item.description || '-' }}</td>

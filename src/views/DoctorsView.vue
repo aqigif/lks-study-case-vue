@@ -5,7 +5,6 @@ export default {
   name: 'DoctorsView',
   data() {
     return {
-      store: null,
       editingId: null,
       message: '',
       messageType: 'success',
@@ -20,8 +19,13 @@ export default {
       },
     }
   },
-  created() {
-    this.store = useClinicStore()
+  computed: {
+    store() {
+      return useClinicStore()
+    },
+    doctorsList() {
+      return this.store.doctors?.value ?? this.store.doctors ?? []
+    },
   },
   methods: {
     resetForm() {
@@ -146,7 +150,7 @@ export default {
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="item in store.doctors.value" :key="item.id">
+                <tr v-for="item in doctorsList" :key="item.id">
                   <td>{{ item.doctorID }}</td>
                   <td>{{ item.name }}</td>
                   <td>{{ item.gender }}</td>
